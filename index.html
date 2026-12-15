@@ -2,11 +2,49 @@
 <html>
     <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gotham Chess but BETTER</title>
 <link rel="stylesheet" href="style.css">
     </head>
     <body>
-<script link="script.js"></script>
+        <header>
+            <h1>Gotham Chess</h1>
+        </header>
+        <main>
+            <h2>Ready to Play a Game?</h2>
+            <p>Choose your difficulty.</p>
+            <div class="difficulty">
+                <h3>Select a difficulty</h3>
+                <button class="difficulty-option selected" data-level="beginner">
+                    <span>
+                        Beginner
+                    </span>
+                    <small>400 ELO</small>
+                </button>
+                <button class="difficulty-option" data-level="Intermediate">
+                    <span>
+                        Intermediate
+                    </span>
+                    <small>1000 ELO</small>
+                </button>
+                <button class="difficulty-option" data-level="Hard">
+                    <span>
+                        Hard
+                    </span>
+                    <small>1600 ELO</small>
+                </button>
+                <button class="difficulty-option" data-level="GRANDMASTER">
+                    <span>
+                        GRANDMASTER
+                    </span>
+                    <small>2200 ELO</small>
+                </button>
+            </div>
+            <button id="startGame">Start Game?</button>
+            <p id="rating">Your Rating: 1200 ELO</p>
+        </main>
+
+<script src="script.js"></script>
     </body>
 </html>  
- 
+    

@@ -1,0 +1,80 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body {
+    background: #111;
+    color:white;
+    font-family: Arial, sans-serif;
+}
+header {
+    padding: 25px 40px;
+    border-radius: 1px solid #333;
+}
+header h1 {
+    font-size: 24px;
+}
+main {
+    width:90%;
+    max-width: 450px;
+    margin: 100px auto;
+    text-align: center;
+}
+main h2 {
+    font-size: 3dpx;
+    margin-bottom:10px ;
+
+}
+main p {
+    color: #999;
+}
+.difficulty {
+    margin-top: 40px;
+    text-align: left;
+}
+difficulty h3 {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 15px;
+}
+.difficulty-option {
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 10px;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid #444;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+.difficulty-option small {
+    color: #999;
+}
+.difficulty-option:hover {
+    background: #292929;}
+.difficulty-option.selected {
+    border: 1px solid white;
+    background: #292929;
+}
+#startGame {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    background: white;
+    color: black;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#startGame:hover {
+    background: #ccc;
+}
+#rating {
+    margin-top: 25px;
+    font-size: 12px;
+}
