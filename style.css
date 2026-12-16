@@ -122,3 +122,16 @@ margin-top: 6px;
     aspect-ratio: 1 / 1;
     background: #222;
 }
+.back-home {
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 10px;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid #444;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}

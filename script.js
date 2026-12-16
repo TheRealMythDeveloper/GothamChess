@@ -24,3 +24,36 @@ document.getElementById("backHome").addEventListener("click", () => {
     gameScreen.style.display = "none";
     homeScreen.style.display = "block";
 });
+
+const board = document.getElementById("chessboard");
+const chess = new Chess();
+
+function createBoard() {
+    board.innerHTML = "";
+    const pieces = {
+        r: "♜", n: "♞", b: "♝", q: "♛",
+    k: "♚", p: "♟",
+        R: "♖", N: "♘", B: "♗",
+        Q: "♕", K: "♔", P: "♙"
+    };
+//took me far too long to collect these
+
+const position = chess.board();
+position.forEach((row,rowIndex) => {
+    row.forEach((peice, colIndex)=> {
+        const square = document.createElement("div");
+        square.classList.add("square");
+        if ((rowIndex + colIndex) % 2 === 0) {
+            square.classList.add("light");
+        } else {
+            square.classlist.add("dark");
+        }
+        if (peice) {
+            square.textContent = peices[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
+        }
+        board.appendChild(square);
+    });
+});
+
+}
+createBoard
