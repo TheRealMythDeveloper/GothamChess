@@ -214,3 +214,35 @@ margin-top: 6px;
 #backHome {
     margin: 20px;
 }
+.opponent h3,
+.player h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+.opponent p,
+.player p {
+    margin: 5px 0;
+    color: #aaa;
+    font-size: 13px;
+}
+.profile-icon {
+    font-weight: bold;
+    border: 2px solid #555;
+}
+.opponent .profile-icon {
+    background: #333;
+}
+.player .profile-icon {
+    background: #555;
+}
+#backHome {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+#backHome:hover {
+    background: #333;
+}
