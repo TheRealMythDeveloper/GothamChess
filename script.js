@@ -36,8 +36,7 @@ engine.onerror = function(error) {
     console.log(error);
 };
 let engineReady = false;
-
-let engineThinking = false;
+var engineThinking = false;
 const engineLevels = {
     beginner: 1,
     intermediate: 5,
@@ -66,7 +65,7 @@ engine.onmessage = function(event) {
             updateGameStatus();
         }
         engineThinking = false;
-}
+    }
 };
 
       
