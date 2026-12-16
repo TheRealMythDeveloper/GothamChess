@@ -7,9 +7,9 @@ var engineThinking = false;
 console.log("Starting turn:", chess.turn());
 console.log("Engine ready:", engineReady);
 const engineLevels = {
-    beginner: 1,
-    intermediate: 5,
-    hard: 12,
+    beginner: 0,
+    intermediate: 3,
+    hard: 10,
     grandmaster: 20
 };
 const difficulties = document.querySelectorAll(".difficulty-option");
@@ -77,7 +77,7 @@ engine.onmessage = function(event) {
     }
 };
 
-
+ 
       
 function createBoard() {  
     board.innerHTML = "";              
@@ -181,6 +181,7 @@ function computerMove() {
     }
     engineThinking = true;
     document.getElementById("gameStatus").textContent = "Gotham is thinking";
+    engine.postMessage("setoption name Skill Level value " + engineLevels[selectedDifficulty]);
     engine.postMessage("position fen " + chess.fen());
     engine.postMessage("go depth " + engineLevels[selectedDifficulty]);
 }
