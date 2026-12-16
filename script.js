@@ -1,10 +1,11 @@
 
 const board = document.getElementById("chessboard"); 
 const chess = new Chess();
-console.log("Starting turn:", chess.turn());
-console.log("Engine ready:", engineReady);
+
 let engineReady = false; 
 var engineThinking = false;
+console.log("Starting turn:", chess.turn());
+console.log("Engine ready:", engineReady);
 const engineLevels = {
     beginner: 1,
     intermediate: 5,
@@ -41,7 +42,7 @@ document.getElementById("backHome").addEventListener("click", () => {
 });
 document.getElementById("gameStatus").textContent = "Loading engine script...";
 const engine = new Worker("engine/stockfish-19-lite-single.js");
-
+engine.postMessage("uci");
 document.getElementById("gameStatus").textContent = "Starting Stockfish...";
 
 engine.onerror = function(error) {
@@ -76,7 +77,7 @@ engine.onmessage = function(event) {
     }
 };
 
-engine.postMessage("uci");
+
       
 function createBoard() {  
     board.innerHTML = "";              
