@@ -31,6 +31,10 @@ document.getElementById("backHome").addEventListener("click", () => {
 
 
 const engine = new Worker("engine/stockfish-19-lite-single.js");
+engine.onerror = function(error) {
+    document.getElementById("gameStatus").textContent = "Engine failed to load!";
+    console.log(error);
+};
 let engineReady = false;
 let engineThinking = false;
 const engineLevels = {
@@ -48,6 +52,7 @@ engine.onmessage = function(event) {
     }
     if (message === "readyok") {
         engineReady = true;
+        document.getElementById("gameStatus").textContent = "Stockfish initialized!";
         document.getElementById("gameStatus").textContent = "Engine ready. White to move!";
     }
 if (message.startsWith("bestmove")) {
@@ -89,8 +94,9 @@ position.forEach((row,rowIndex) => {
         square.dataset.square = "abcdefgh"[colIndex] + (8 - rowIndex);
 
         if (peice) {
-            square.textContent = pieces[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
-        }
+    square.textContent = pieces[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
+    square.style.color = peice.color === "w" ? "#fff" : "#111";
+}
         board.appendChild(square);
         square.addEventListener("click", () => {
     movePeice(square.dataset.square);
