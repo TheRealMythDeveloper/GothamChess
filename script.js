@@ -1,5 +1,14 @@
+
 const board = document.getElementById("chessboard"); 
 const chess = new Chess();
+let engineReady = false;
+var engineThinking = false;
+const engineLevels = {
+    beginner: 1,
+    intermediate: 5,
+    hard: 12,
+    grandmaster: 20
+};
 const difficulties = document.querySelectorAll(".difficulty-option");
 let selectedDifficulty = "beginner";
 difficulties.forEach(button => {
@@ -35,14 +44,7 @@ engine.onerror = function(error) {
     document.getElementById("gameStatus").textContent = "Engine failed to load!";
     console.log(error);
 };
-let engineReady = false;
-var engineThinking = false;
-const engineLevels = {
-    beginner: 1,
-    intermediate: 5,
-    hard: 12,
-    grandmaster: 20
-};
+
 engine.postMessage("uci");
 engine.onmessage = function(event) {
     const message = event.data;
