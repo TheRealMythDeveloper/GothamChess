@@ -18,6 +18,7 @@ startGame.addEventListener("click", () => {
     homeScreen.style.display = "none";
     gameScreen.style.display ="block";
     createBoard();
+    updateGameStatus();
     document.getElementById("opponentDifficulty").textContent = "Difficulty: "+ selectedDifficulty;
 });
 
@@ -65,6 +66,29 @@ position.forEach((row,rowIndex) => {
 
 createBoard();
 let selectedSquare = null;
+function updateGameStatus(move = null) {
+    const status = document.getElementById("gameStatus");
+    if (chess.in_checkmate()) {
+        status.textContent = "CHECKMATE" + (chess.turn() === "w" ? "Black" : "White" + " wins!");
+    }
+    else if (chess.in_stalemate()) {
+        status.textContent = "Draw! Stalemate.";
+    } else if (chess.in_draw()) {
+        status.textContent = "Draw.";
+    }
+    else if (chess.in_check() ) {
+        status.textContent = "Check" + (chess.turn() === "w" ? "White" : "Black") + " is in check."; 
+    }
+        else if (move && move.captured) {
+        status.textContent = "Captured a piece! " + 
+            (chess.turn() === "w" ? "White" : "Black") + " to move.";
+    }
+    else {
+        status.textContent = 
+            (chess.turn() === "w" ? "White" : "Black") + " to move.";
+    }
+
+}
 function movePeice(square) {
     if (selectedSquare === null) {
         const peice = chess.get(square);
@@ -75,11 +99,11 @@ function movePeice(square) {
     }
     const move = chess.move({from: selectedSquare, to:square, promotion:"q"});
     selectedSquare = null;
-    if (move) {
-        createBoard();
-    } else {
-        createBoard();
-    }
+    createBoard();
+
+if (move) {
+    updateGameStatus(move);
+}
 }
 function showMoves(square) {
     const moves = chess.moves({
