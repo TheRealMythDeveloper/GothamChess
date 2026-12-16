@@ -37,7 +37,7 @@ document.getElementById("backHome").addEventListener("click", () => {
     gameScreen.style.display = "none";
     homeScreen.style.display = "block";
 });
-
+document.getElementById("gameStatus").textContent = "Loading engine script...";
 const engine = new Worker("engine/stockfish-19-lite-single.js");
 
 document.getElementById("gameStatus").textContent = "Starting Stockfish...";
@@ -54,7 +54,7 @@ engine.onmessage = function(event) {
         document.getElementById("gameStatus").textContent = "UCI received. Checking engine...";
         engine.postMessage("isready");
     }
-    if (message === "readyok") {
+    if (message === "readyok") { 
         engineReady = true;
         document.getElementById("gameStatus").textContent = "Stockfish initialized!";
     }
