@@ -36,6 +36,7 @@ engine.onerror = function(error) {
     console.log(error);
 };
 let engineReady = false;
+
 let engineThinking = false;
 const engineLevels = {
     beginner: 1,
@@ -48,25 +49,23 @@ engine.onmessage = function(event) {
     const message = event.data;
     if (message === "uciok") {
         engine.postMessage("isready");
-
     }
     if (message === "readyok") {
         engineReady = true;
         document.getElementById("gameStatus").textContent = "Stockfish initialized!";
-        document.getElementById("gameStatus").textContent = "Engine ready. White to move!";
     }
-if (message.startsWith("bestmove")) {
-    const bestMove = message.split(" ")[1];
-    if (bestMove && bestMove !== "(none)") {
-        chess.move({
-            from: bestMove.substring(0, 2),
-            to: bestMove.substring(2, 4),
-            promotion: bestMove.substring(4, 5) || "q"
-        });
-        createBoard();
-        updateGameStatus();
-    }
-    engineThinking = false;
+    if (typeof message === "string" && message.startsWith("bestmove")) {
+        const bestMove = message.split(" ")[1];
+        if (bestMove && bestMove !== "(none)") {
+            chess.move({
+                from: bestMove.substring(0, 2),
+                to: bestMove.substring(2, 4),
+                promotion: bestMove.substring(4, 5) || "q"
+            });
+            createBoard();
+            updateGameStatus();
+        }
+        engineThinking = false;
 }
 };
 
