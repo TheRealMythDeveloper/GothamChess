@@ -78,3 +78,47 @@ difficulty h3 {
     margin-top: 25px;
     font-size: 12px;
 }
+#gameScreen {
+    width:90%;
+    max-width: 1000px;
+    margin:40px auto;
+}
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+padding-bottom: 15px;
+}
+.game-header button {
+    background:#222;
+    color: white;
+    border: 1px solid #555;
+    padding: 10px 15px;
+    cursor:pointer;
+}
+.game-container {
+    margin-top:35px;
+}
+.opponent, .player {
+    padding: 15px 0;
+}
+.opponent p, .player p {
+    color: #999;
+margin-top: 6px;
+}
+#opponentComment {
+    color: white;
+    margin-top: 15px;
+}
+
+.chess-area {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+#chessboard {
+    width:100%;
+    aspect-ratio: 1 / 1;
+    background: #222;
+}

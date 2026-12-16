@@ -44,9 +44,24 @@
             <p id="rating">Your Rating: 1200 ELO</p>
         </main>
 <section id="gameScreen" style="display:none;">
-    <h2>The game begins..</h2>
-    <p id="opponentDifficulty"></p>
-    <button id="backHome">Back to Menu</button>
+    <div class="class-header">
+        <h2>Gotham Cheese</h2>
+        <button id="backHome">Exit Game</button>
+    </div>
+    <div class="game-container">
+        <div class="opponent">
+            <h3>The Opponent!</h3>
+            <p id="opponentDifficulty"></p>
+            <p id="opponentComment">Lets go!</p>
+        </div>
+        <div class="chess-area">
+            <div id="chessboard"></div>
+        </div>
+        <div class="player">
+            <h3>You</h3>
+            <p id="playerRating">1200 ELO</p>
+        </div>
+    </div>
 </section>
 
 <script src="script.js"></script>

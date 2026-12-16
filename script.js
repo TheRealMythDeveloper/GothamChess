@@ -11,16 +11,16 @@ selectedDifficulty = button.dataset.level;
 
     });
 });    
-const startGame = document.getElementByID("startGame");
-const gameScreen = document.getElementByID("gameScreen");
+const startGame = document.getElementById("startGame");
+const gameScreen = document.getElementById("gameScreen");
 const homeScreen = document.querySelector("main");
 startGame.addEventListener("click", () => {
     homeScreen.style.display = "none";
     gameScreen.style.display ="block";
-    document.getElementByID("opponentDifficulty").textContent = "Difficulty: "+ selectedDifficulty;
+    document.getElementById("opponentDifficulty").textContent = "Difficulty: "+ selectedDifficulty;
 });
 
-document.getElementByID("backHome").addEventListener("click", () => {
+document.getElementById("backHome").addEventListener("click", () => {
     gameScreen.style.display = "none";
     homeScreen.style.display = "block";
 });
