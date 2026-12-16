@@ -17,6 +17,7 @@ const homeScreen = document.querySelector("main");
 startGame.addEventListener("click", () => {
     homeScreen.style.display = "none";
     gameScreen.style.display ="block";
+    createBoard();
     document.getElementById("opponentDifficulty").textContent = "Difficulty: "+ selectedDifficulty;
 });
 
@@ -46,14 +47,17 @@ position.forEach((row,rowIndex) => {
         if ((rowIndex + colIndex) % 2 === 0) {
             square.classList.add("light");
         } else {
-            square.classlist.add("dark");
+            square.classList.add("dark");
         }
         square.dataset.square = "abcdefgh"[colIndex] + (8 - rowIndex);
 
         if (peice) {
-            square.textContent = peices[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
+            square.textContent = pieces[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
         }
         board.appendChild(square);
+        square.addEventListener("click", () => {
+    movePeice(square.dataset.square);
+});
     });
 });
 
@@ -82,10 +86,9 @@ function showMoves(square) {
 square: square, verbose: true
     });
 createBoard();
-
-document.querySelectorAll(".square").forEach(title => {
-    if (title.dataset.square === square) {
-        title.classList.add("selected-square");
+document.querySelectorAll(".square").forEach(tile => {
+    if (tile.dataset.square === square) {
+        tile.classList.add("selected-square");
     }
     if (moves.some(move => move.to === tile.dataset.square)) {
         tile.classList.add("possible-move");
