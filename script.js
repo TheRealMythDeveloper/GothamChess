@@ -7,7 +7,7 @@ var engineThinking = false;
 console.log("Starting turn:", chess.turn());
 console.log("Engine ready:", engineReady);
 const engineLevels = {
-    beginner: 0,
+    beginner: 1,
     intermediate: 3,
     hard: 10,
     grandmaster: 20
