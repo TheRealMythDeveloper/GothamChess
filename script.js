@@ -25,11 +25,11 @@ document.getElementById("backHome").addEventListener("click", () => {
     homeScreen.style.display = "block";
 });
 
-const board = document.getElementById("chessboard");
+const board = document.getElementById("chessboard"); 
 const chess = new Chess();
-
-function createBoard() {
-    board.innerHTML = "";
+      
+function createBoard() {  
+    board.innerHTML = "";              
     const pieces = {
         r: "♜", n: "♞", b: "♝", q: "♛",
     k: "♚", p: "♟",
@@ -39,7 +39,7 @@ function createBoard() {
 //took me far too long to collect these
 
 const position = chess.board();
-position.forEach((row,rowIndex) => {
+position.forEach((row,rowIndex) => { 
     row.forEach((peice, colIndex)=> {
         const square = document.createElement("div");
         square.classList.add("square");
@@ -48,6 +48,8 @@ position.forEach((row,rowIndex) => {
         } else {
             square.classlist.add("dark");
         }
+        square.dataset.square = "abcdefgh"[colIndex] + (8 - rowIndex);
+
         if (peice) {
             square.textContent = peices[peice.color === "w" ? peice.type.toUpperCase() : peice.type];
         }
@@ -56,4 +58,37 @@ position.forEach((row,rowIndex) => {
 });
 
 }
-createBoard
+
+createBoard();
+let selectedSquare = null;
+function movePeice(square) {
+    if (selectedSquare === null) {
+        const peice = chess.get(square);
+        if (!peice || peice.color !== chess.turn()){return;}
+        selectedSquare = square;
+        showMoves(square);
+        return;
+    }
+    const move = chess.move({from: selectedSquare, to:square, promotion:"q"});
+    selectedSquare = null;
+    if (move) {
+        createBoard();
+    } else {
+        createBoard();
+    }
+}
+function showMoves(square) {
+    const moves = chess.moves({
+square: square, verbose: true
+    });
+createBoard();
+
+document.querySelectorAll(".square").forEach(title => {
+    if (title.dataset.square === square) {
+        title.classList.add("selected-square");
+    }
+    if (moves.some(move => move.to === tile.dataset.square)) {
+        tile.classList.add("possible-move");
+    }
+});
+}

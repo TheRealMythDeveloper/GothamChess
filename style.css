@@ -158,4 +158,11 @@ margin-top: 6px;
 .dark {
     background: #777;
     color: white;
+} 
+.selected-square {
+    outline: 4px solid yellow;
+    outline-offset: -4px;
+}
+.possible-move {
+    box-shadow: inset 0 0 0 5px #555;
 }
