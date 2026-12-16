@@ -1,3 +1,5 @@
+const board = document.getElementById("chessboard"); 
+const chess = new Chess();
 const difficulties = document.querySelectorAll(".difficulty-option");
 let selectedDifficulty = "beginner";
 difficulties.forEach(button => {
@@ -27,8 +29,7 @@ document.getElementById("backHome").addEventListener("click", () => {
     homeScreen.style.display = "block";
 });
 
-const board = document.getElementById("chessboard"); 
-const chess = new Chess();
+
 const engine = new Worker("engine/stockfish-19-lite-single.js");
 let engineReady = false;
 let engineThinking = false;
