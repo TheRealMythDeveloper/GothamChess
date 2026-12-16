@@ -135,3 +135,27 @@ margin-top: 6px;
     align-items: center;
     font-size: 14px;
 }
+
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+.square 
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size:40px;
+    cursor:pointer;
+    user-select: none;
+}
+.light {
+    background: #eee;
+    color: #111;
+}
+.dark {
+    background: #777;
+    color: white;
+}
