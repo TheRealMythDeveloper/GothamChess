@@ -1,6 +1,8 @@
 
 const board = document.getElementById("chessboard"); 
 const chess = new Chess();
+console.log("Starting turn:", chess.turn());
+console.log("Engine ready:", engineReady);
 let engineReady = false; 
 var engineThinking = false;
 const engineLevels = {
@@ -48,6 +50,7 @@ engine.onerror = function(error) {
 };
 
 engine.onmessage = function(event) {
+    document.getElementById("gameStatus").textContent = "Received: " + event.data;
     const message = event.data;
     console.log("STOCKFISH:", message);
     if (message === "uciok") {
