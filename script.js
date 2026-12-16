@@ -31,6 +31,13 @@ const board = document.getElementById("chessboard");
 const chess = new Chess();
 const engine = new Worker("engine/stockfish-19-lite-single.js");
 let engineReady = false;
+let engineThinking = false;
+const engineLevels = {
+    beginner: 1,
+    intermediate: 5,
+    hard: 12,
+    grandmaster: 20
+};
 engine.postMessage("uci");
 engine.onmessage = function(event) {
     const message = event.data;
@@ -42,7 +49,19 @@ engine.onmessage = function(event) {
         engineReady = true;
         document.getElementById("gameStatus").textContent = "Engine ready. White to move!";
     }
-
+if (message.startsWith("bestmove")) {
+    const bestMove = message.split(" ")[1];
+    if (bestMove && bestMove !== "(none)") {
+        chess.move({
+            from: bestMove.substring(0, 2),
+            to: bestMove.substring(2, 4),
+            promotion: bestMove.substring(4, 5) || "q"
+        });
+        createBoard();
+        updateGameStatus();
+    }
+    engineThinking = false;
+}
 };
 
       
@@ -85,7 +104,7 @@ let selectedSquare = null;
 function updateGameStatus(move = null) {
     const status = document.getElementById("gameStatus");
     if (chess.in_checkmate()) {
-        status.textContent = "CHECKMATE" + (chess.turn() === "w" ? "Black" : "White" + " wins!");
+       status.textContent = "CHECKMATE! " + (chess.turn() === "w" ? "Black" : "White") + " wins!";
     }
     else if (chess.in_stalemate()) {
         status.textContent = "Draw! Stalemate.";
@@ -106,6 +125,9 @@ function updateGameStatus(move = null) {
 
 }
 function movePeice(square) {
+    if (chess.turn() === "b" || engineThinking || !engineReady) {
+    return;
+}
     if (selectedSquare === null) {
         const peice = chess.get(square);
         if (!peice || peice.color !== chess.turn()){return;}
@@ -119,6 +141,9 @@ function movePeice(square) {
 
 if (move) {
     updateGameStatus(move);
+    if (!chess.game_over()) {
+        computerMove();
+}
 }
 }
 function showMoves(square) {
@@ -134,4 +159,13 @@ document.querySelectorAll(".square").forEach(tile => {
         tile.classList.add("possible-move");
     }
 });
+}
+function computerMove() {
+    if (!engineReady || chess.game_over()) {
+        return;
+    }
+    engineThinking = true;
+    document.getElementById("gameStatus").textContent = "Gotham is thinking";
+    engine.postMessage("position fen " + chess.fen());
+    engine.postMessage("go depth " + engineLevels[selectedDifficulty]);
 }
