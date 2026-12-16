@@ -29,6 +29,22 @@ document.getElementById("backHome").addEventListener("click", () => {
 
 const board = document.getElementById("chessboard"); 
 const chess = new Chess();
+const engine = new Worker("engine/stockfish-19-lite-single.js");
+let engineReady = false;
+engine.postMessage("uci");
+engine.onmessage = function(event) {
+    const message = event.data;
+    if (message === "uciok") {
+        engine.postMessage("isready");
+
+    }
+    if (message === "readyok") {
+        engineReady = true;
+        document.getElementById("gameStatus").textContent = "Engine ready. White to move!";
+    }
+
+};
+
       
 function createBoard() {  
     board.innerHTML = "";              
